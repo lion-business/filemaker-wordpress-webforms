@@ -1,0 +1,30 @@
+parameters:
+    level: 6
+    bootstrapFiles:
+        - tools/phpstan-bootstrap.php
+    scanFiles:
+        - vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+    paths:
+        - src/Admin/ConnectionsPage.php
+        - src/Admin/FormTargetPage.php
+        - src/Admin/JsonTesterPage.php
+        - src/Admin/LocalFormsPage.php
+        - src/Admin/LocalInboxPage.php
+        - src/Admin/ManualImportPage.php
+        - src/Admin/ScriptSourcesPage.php
+        - src/Admin/SubmissionJournalPage.php
+        - src/Admin/Views/form-target.php
+        - src/Admin/Views/manual-import.php
+        - src/Admin/Views/script-sources.php
+        - src/Admin/Views/submission-journal.php
+        - src/Admin/SettingsNavigation.php
+        - src/Catalogue
+        - src/Connections
+        - src/Contracts
+        - src/Editor
+        - src/Json
+        - src/Presentation
+        - src/Security/AdminActionGuard.php
+        - src/Submission
+        - src/Support/SafeDiagnostics.php
+        - src/Sync/DTOs/FormSyncResult.php

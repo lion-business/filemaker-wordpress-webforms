@@ -1,0 +1,598 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: FileMaker Forms 0.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wordpress-fm-"
+"webform\n"
+"POT-Creation-Date: 2026-09-15T10:26:31+00:00\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. Plugin Name of the plugin
+#: filemaker-forms.php src/Admin/Admin.php:29 src/Admin/SettingsPage.php:58
+msgid "FileMaker Forms"
+msgstr "Formulaires FileMaker"
+
+#. Description of the plugin
+#: filemaker-forms.php
+msgid ""
+"Synchronize FileMaker form definitions with WordPress and submit form data "
+"back to FileMaker."
+msgstr ""
+
+#: src/Admin/Admin.php:77
+msgid "You do not have permission to perform this action."
+msgstr "Vous n’avez pas l’autorisation d’effectuer cette action."
+
+#: src/Admin/SettingsPage.php:46
+msgid "You do not have permission to access this page."
+msgstr "Vous n’avez pas l’autorisation d’accéder à cette page."
+
+#: src/Admin/SettingsPage.php:59
+msgid ""
+"Connect WordPress to FileMaker, synchronize form definitions and configure "
+"secure form submissions."
+msgstr ""
+"Connectez WordPress à FileMaker, synchronisez les définitions des "
+"formulaires et configurez leur envoi sécurisé."
+
+#: src/Admin/SettingsPage.php:63
+msgid "form cached"
+msgid_plural "forms cached"
+msgstr[0] "formulaire en cache"
+msgstr[1] "formulaires en cache"
+
+#: src/Admin/SettingsPage.php:77
+#, fuzzy
+msgid "1. FileMaker connection"
+msgstr "Connexion FileMaker"
+
+#: src/Admin/SettingsPage.php:78
+msgid "Credentials used to authenticate against the FileMaker Data API."
+msgstr ""
+"Identifiants utilisés pour l’authentification auprès de l’API Data FileMaker."
+
+#: src/Admin/SettingsPage.php:83
+msgid "Server URL"
+msgstr "URL du serveur"
+
+#: src/Admin/SettingsPage.php:83
+msgid "HTTPS base URL only. Do not include /fmi/data."
+msgstr "Uniquement l’URL HTTPS de base. Ne pas inclure /fmi/data."
+
+#: src/Admin/SettingsPage.php:84
+msgid "Database"
+msgstr "Base de données"
+
+#: src/Admin/SettingsPage.php:84
+msgid "Exact FileMaker database filename without .fmp12."
+msgstr "Nom exact du fichier FileMaker sans l’extension .fmp12."
+
+#: src/Admin/SettingsPage.php:85
+msgid "Username"
+msgstr "Nom d’utilisateur"
+
+#: src/Admin/SettingsPage.php:85
+msgid "Use a dedicated FileMaker Data API account."
+msgstr "Utilisez un compte dédié à l’API Data FileMaker."
+
+#: src/Admin/SettingsPage.php:87
+msgid "Password"
+msgstr "Mot de passe"
+
+#: src/Admin/SettingsPage.php:90
+msgid "Show password"
+msgstr "Afficher le mot de passe"
+
+#: src/Admin/SettingsPage.php:90
+msgid "Hide password"
+msgstr "Masquer le mot de passe"
+
+#: src/Admin/SettingsPage.php:94
+msgid ""
+"A password is already saved. Leave this field empty to keep it unchanged."
+msgstr ""
+"Un mot de passe est déjà enregistré. Laissez ce champ vide pour le conserver."
+
+#: src/Admin/SettingsPage.php:96
+msgid "Enter the password for the dedicated FileMaker API account."
+msgstr "Saisissez le mot de passe du compte dédié à l’API FileMaker."
+
+#: src/Admin/SettingsPage.php:106
+#, fuzzy
+msgid "2. Form synchronization"
+msgstr "Synchronisation des formulaires"
+
+#: src/Admin/SettingsPage.php:107
+msgid "FileMaker script used to send the JSON form tree to WordPress."
+msgstr ""
+"Script FileMaker utilisé pour envoyer l’arborescence JSON des formulaires à "
+"WordPress."
+
+#: src/Admin/SettingsPage.php:110
+msgid "Sync layout"
+msgstr "Modèle de synchronisation"
+
+#: src/Admin/SettingsPage.php:110
+msgid ""
+"FileMaker layout providing the context in which the synchronization script "
+"runs."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:111
+msgid "Sync script"
+msgstr "Script de synchronisation"
+
+#: src/Admin/SettingsPage.php:111
+msgid "The script must return the form JSON as its script result."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:113
+msgid "Cached forms:"
+msgstr "Formulaires en cache :"
+
+#: src/Admin/SettingsPage.php:114
+msgid "Last sync:"
+msgstr "Dernière synchronisation :"
+
+#: src/Admin/SettingsPage.php:114
+msgid "Never"
+msgstr "Jamais"
+
+#: src/Admin/SettingsPage.php:121
+#, fuzzy
+msgid "3. Form submission"
+msgstr "Envoi des formulaires"
+
+#: src/Admin/SettingsPage.php:122
+msgid "Destination used when a visitor submits a synchronized form."
+msgstr ""
+"Destination utilisée lorsqu’un visiteur envoie un formulaire synchronisé."
+
+#: src/Admin/SettingsPage.php:126
+msgid "Submission layout"
+msgstr "Modèle de réception"
+
+#: src/Admin/SettingsPage.php:126
+msgid "FileMaker layout on which the submission record is created."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:127
+msgid "Submission script"
+msgstr "Script de réception"
+
+#: src/Admin/SettingsPage.php:127
+msgid "Executed by FileMaker after creating the submission record."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:128
+msgid "JSON payload field"
+msgstr "Rubrique de données JSON"
+
+#: src/Admin/SettingsPage.php:128
+msgid ""
+"A text field available on the submission layout. The complete submitted JSON "
+"is stored here."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:133
+msgid "Save settings"
+msgstr "Enregistrer les paramètres"
+
+#: src/Admin/SettingsPage.php:134
+msgid "Connection settings must be saved before testing or synchronizing."
+msgstr ""
+"Les paramètres de connexion doivent être enregistrés avant de tester la "
+"connexion ou de synchroniser."
+
+#: src/Admin/SettingsPage.php:142
+msgid "Test connection"
+msgstr "Tester la connexion"
+
+#: src/Admin/SettingsPage.php:147
+msgid "Sync forms now"
+msgstr "Synchroniser maintenant"
+
+#: src/Admin/SettingsPage.php:228
+msgid ""
+"The FileMaker Server URL must be a HTTPS base URL such as https://"
+"fm.example.com. Do not include credentials, query parameters, fragments or /"
+"fmi/data."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:245
+msgid "The FileMaker password is unexpectedly long."
+msgstr ""
+
+#: src/FileMaker/Client.php:40
+msgid "FileMaker sync layout is not configured."
+msgstr ""
+
+#: src/FileMaker/Client.php:44
+msgid "FileMaker sync script is not configured."
+msgstr ""
+
+#: src/FileMaker/Client.php:52
+msgid "FileMaker sync script returned no result."
+msgstr ""
+
+#: src/FileMaker/Client.php:58 src/FileMaker/Client.php:62
+msgid "FileMaker sync script returned invalid JSON."
+msgstr ""
+
+#: src/FileMaker/Client.php:118
+#, fuzzy
+msgid "Unable to connect to FileMaker Server."
+msgstr "Impossible de charger les formulaires FileMaker."
+
+#: src/FileMaker/Client.php:121
+#, fuzzy
+msgid "FileMaker authentication failed."
+msgstr "Connexion FileMaker"
+
+#: src/FileMaker/Client.php:125
+msgid "FileMaker authentication returned no session token."
+msgstr ""
+
+#: src/FileMaker/Client.php:153
+#, fuzzy
+msgid "Unable to encode the FileMaker API request."
+msgstr "Impossible de charger les formulaires FileMaker."
+
+#: src/FileMaker/Client.php:162 src/FileMaker/Client.php:172
+msgid "FileMaker API request failed."
+msgstr ""
+
+#: src/FileMaker/Client.php:193 src/FileMaker/Client.php:197
+msgid "FileMaker API returned invalid JSON."
+msgstr ""
+
+#: src/FileMaker/Client.php:202
+msgid "FileMaker API response did not contain a status code."
+msgstr ""
+
+#: src/FileMaker/Client.php:223
+msgid "The FileMaker script returned an error."
+msgstr ""
+
+#: src/FileMaker/Client.php:233
+msgid "Invalid FileMaker Server URL."
+msgstr ""
+
+#: src/FileMaker/Client.php:244
+#, fuzzy
+msgid "FileMaker connections must use HTTPS."
+msgstr "Connexion FileMaker"
+
+#: src/FileMaker/Client.php:248
+msgid "The FileMaker API request does not match the configured server."
+msgstr ""
+
+#: src/FileMaker/Client.php:260
+msgid "FileMaker server URL is not configured."
+msgstr ""
+
+#: src/FileMaker/Client.php:264
+#, fuzzy
+msgid "FileMaker database is not configured."
+msgstr "Nom exact du fichier FileMaker sans l’extension .fmp12."
+
+#: src/FileMaker/Client.php:268
+msgid "FileMaker username is not configured."
+msgstr ""
+
+#: src/FileMaker/Client.php:272
+msgid "FileMaker password is not configured."
+msgstr ""
+
+#: src/FileMaker/Client.php:281
+#, fuzzy
+msgid "Invalid FileMaker API path."
+msgstr "Champ FileMaker"
+
+#: src/Forms/FormRestController.php:61 blocks/form/build/index.js:1
+#: blocks/form/edit.js:50
+msgid "Unable to load FileMaker forms."
+msgstr "Impossible de charger les formulaires FileMaker."
+
+#: src/Forms/FormRestController.php:70
+#, fuzzy
+msgid "Invalid FileMaker form."
+msgstr "Impossible de charger les formulaires FileMaker."
+
+#: src/Forms/FormRestController.php:77
+#, fuzzy
+msgid "FileMaker form not found."
+msgstr "Connexion FileMaker"
+
+#: src/Forms/FormRestController.php:86
+#, fuzzy
+msgid "Unable to load the FileMaker form."
+msgstr "Impossible de charger les formulaires FileMaker."
+
+#: src/Sync/FormSynchronizer.php:107
+#, fuzzy
+msgid "FileMaker synchronization failed."
+msgstr "Synchronisation des formulaires"
+
+#: src/Sync/FormSynchronizer.php:114
+#, fuzzy
+msgid "The FileMaker forms value is invalid."
+msgstr "Aucun formulaire FileMaker synchronisé n’est disponible."
+
+#: src/Sync/FormSynchronizer.php:128
+msgid "FileMaker returned an unsupported form JSON structure."
+msgstr ""
+
+#: src/Sync/FormSynchronizer.php:135
+#, fuzzy
+msgid "A synchronized form has an invalid FileMaker ID."
+msgstr "Aucun formulaire FileMaker synchronisé n’est disponible."
+
+#: src/Sync/FormSynchronizer.php:140
+msgid "A synchronized form has no form key."
+msgstr ""
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:44
+#, fuzzy
+msgid "Invalid FileMaker forms response."
+msgstr "Impossible de charger les formulaires FileMaker."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:97
+msgid "Select a form..."
+msgstr "Sélectionner un formulaire..."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:110
+msgid "Form"
+msgstr ""
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:111
+#, fuzzy
+msgid "FileMaker form"
+msgstr "Formulaire FileMaker"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:112
+msgid "Refresh forms"
+msgstr ""
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:69
+#: blocks/input/build/index.js:1 blocks/input/edit.js:83
+#, fuzzy
+msgid "Invalid FileMaker form response."
+msgstr "Impossible de charger les formulaires FileMaker."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:87
+#, fuzzy
+msgid "Unable to insert FileMaker inputs."
+msgstr "Impossible d’insérer les champs FileMaker."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:114
+#, fuzzy
+msgid "Adding inputs..."
+msgstr "Ajout des champs..."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:114
+#, fuzzy
+msgid "Insert all inputs"
+msgstr "Insérer tous les champs"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:117
+msgid "Form key:"
+msgstr ""
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:118
+#, fuzzy
+msgid "FileMaker ID:"
+msgstr "Champ FileMaker"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:119
+msgid "Version:"
+msgstr ""
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:123
+#, fuzzy
+msgid "Submission result"
+msgstr "Résultat de l’envoi"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:124
+msgid "Display result"
+msgstr "Afficher le résultat"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:125
+msgid "Inline"
+msgstr "Dans la page"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:128
+msgid "Overlay"
+msgstr "Fenêtre superposée"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:131
+msgid "None"
+msgstr "Aucun"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:138
+msgid "Success message"
+msgstr "Message de succès"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:138
+msgid "Leave empty to use the default French message."
+msgstr "Laisser vide pour utiliser le message français par défaut."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:139
+msgid "Rejected message"
+msgstr "Message de refus"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:139
+msgid "Shown when FileMaker validates the submission but rejects it."
+msgstr "Affiché lorsque FileMaker traite l’envoi mais le refuse."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:140
+msgid "Technical error message"
+msgstr "Message d’erreur technique"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:140
+msgid "Shown when the submission cannot be processed because of a technical error."
+msgstr "Affiché lorsque l’envoi ne peut pas être traité en raison d’une erreur technique."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:152
+#, fuzzy
+msgid "No synchronized FileMaker forms are available. Synchronize the forms from Settings → FileMaker Forms."
+msgstr "Aucun formulaire FileMaker synchronisé n’est disponible."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:155
+msgid "The previously selected FileMaker form is no longer available. Select another synchronized form."
+msgstr ""
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:158
+msgid ""
+"Select a FileMaker form, then add FileMaker Input blocks inside this form."
+msgstr ""
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:31
+#, fuzzy
+msgid "Select..."
+msgstr "Sélectionner un formulaire..."
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:101
+#, fuzzy
+msgid "Unable to load FileMaker inputs."
+msgstr "Impossible de charger les formulaires FileMaker."
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:116
+#, fuzzy
+msgid "Select an input..."
+msgstr "Sélectionner un champ..."
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:129
+msgid "Input"
+msgstr "Champ"
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:131
+#: blocks/input/edit.js:154
+#, fuzzy
+msgid "FileMaker input"
+msgstr "Champ FileMaker"
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:133
+#, fuzzy
+msgid "Show label"
+msgstr "Afficher le libellé"
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:133
+msgid "When disabled, the label remains available to screen readers."
+msgstr "Lorsqu’il est désactivé, le libellé reste accessible aux lecteurs d’écran."
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:137
+msgid "Type:"
+msgstr "Type :"
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:138
+msgid "Required:"
+msgstr "Obligatoire :"
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:138
+msgid "Yes"
+msgstr "Oui"
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:138
+msgid "No"
+msgstr "Non"
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:139
+#, fuzzy
+msgid "FileMaker key:"
+msgstr "Formulaire FileMaker"
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:145
+msgid "This input must be placed inside a FileMaker Form with a selected form."
+msgstr ""
+
+#: blocks/submit/build/index.js:1 blocks/submit/edit.js:20
+msgid "Submit button settings"
+msgstr "Paramètres du bouton d’envoi"
+
+#: blocks/submit/build/index.js:1 blocks/submit/edit.js:21
+msgid "Button label"
+msgstr "Libellé du bouton"
+
+#: blocks/submit/build/index.js:1 blocks/submit/edit.js:22
+msgid "Alignment"
+msgstr ""
+
+#: blocks/submit/build/index.js:1 blocks/submit/edit.js:25
+msgid "Left"
+msgstr ""
+
+#: blocks/submit/build/index.js:1 blocks/submit/edit.js:29
+msgid "Center"
+msgstr ""
+
+#: blocks/submit/build/index.js:1 blocks/submit/edit.js:33
+msgid "Right"
+msgstr ""
+
+#: blocks/submit/build/index.js:1 blocks/submit/edit.js:39
+msgid "Full width"
+msgstr ""
+
+#: blocks/submit/build/index.js:1 blocks/submit/edit.js:43
+msgid "This button must be placed inside a FileMaker Form."
+msgstr ""
+
+#: blocks/form/block.json
+#, fuzzy
+msgctxt "block title"
+msgid "FileMaker Form"
+msgstr "Formulaire FileMaker"
+
+#: blocks/form/block.json
+msgctxt "block description"
+msgid "Create a form using synchronized FileMaker inputs."
+msgstr ""
+
+#: blocks/input/block.json
+#, fuzzy
+msgctxt "block title"
+msgid "FileMaker Input"
+msgstr "Champ FileMaker"
+
+#: blocks/input/block.json
+#, fuzzy
+msgctxt "block description"
+msgid "Display one synchronized FileMaker form input."
+msgstr "Aucun formulaire FileMaker synchronisé n’est disponible."
+
+#: blocks/submit/block.json
+#, fuzzy
+msgctxt "block title"
+msgid "FileMaker Submit"
+msgstr "Champ FileMaker"
+
+#: blocks/submit/block.json
+#, fuzzy
+msgctxt "block description"
+msgid "Submit the current FileMaker form."
+msgstr "Impossible de charger les formulaires FileMaker."
+
+#~ msgid ""
+#~ "Connection successful. Database \"%s\" is reachable and authentication "
+#~ "succeeded."
+#~ msgstr ""
+#~ "Connexion réussie. La base de données « %s » est accessible et "
+#~ "l’authentification a réussi."
+
+#~ msgid "%d form synchronized."
+#~ msgid_plural "%d forms synchronized."
+#~ msgstr[0] "%d formulaire synchronisé."
+#~ msgstr[1] "%d formulaires synchronisés."
+
+#~ msgid "Selected form:"
+#~ msgstr "Formulaire sélectionné :"
+
+#~ msgid "Select a form first."
+#~ msgstr "Sélectionnez d’abord un formulaire."
+
+#~ msgid "Input settings"
+#~ msgstr "Paramètres du champ"

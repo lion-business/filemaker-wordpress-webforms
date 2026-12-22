@@ -1,0 +1,50 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "filemaker/input",
+    "version": "1.0.0",
+    "title": "FileMaker Input",
+    "category": "widgets",
+    "icon": "editor-textcolor",
+    "description": "Display one synchronized FileMaker form input.",
+    "textdomain": "filemaker-forms",
+    "ancestor": [
+        "filemaker/form"
+    ],
+    "usesContext": [
+        "filemaker/formId",
+        "filemaker/canonicalFormId"
+    ],
+    "attributes": {
+        "inputKey": {
+            "type": "string",
+            "default": ""
+        },
+        "inputType": {
+            "type": "string",
+            "default": ""
+        },
+        "defaultMode": {
+            "type": "string",
+            "default": "inherit"
+        },
+        "defaultValue": {
+            "type": "string",
+            "default": ""
+        },
+        "showLabel": {
+            "type": "boolean",
+            "default": true
+        }
+    },
+    "supports": {
+        "html": false,
+        "className": true,
+        "spacing": {
+            "margin": true,
+            "padding": true
+        }
+    },
+    "editorScript": "filemaker-forms-editor",
+    "render": "file:./render.php"
+}

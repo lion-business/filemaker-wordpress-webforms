@@ -1,0 +1,380 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fm-forms:contracts:1",
+  "$ref": "#/$defs/catalogue",
+  "$defs": {
+    "key": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^(?!fm_)(?!wp_)[a-z][a-z0-9_]*$",
+      "not": {"enum": ["action", "submit", "reset"]}
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(?:_[A-Z]{2})?$"
+    },
+    "text": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 20,
+      "propertyNames": {"$ref": "#/$defs/locale"},
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      }
+    },
+    "decimal": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$"
+    },
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "label"],
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "label": {"$ref": "#/$defs/text"}
+      }
+    },
+    "stringRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min_length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "max_length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        }
+      }
+    },
+    "numberRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": {"type": "number"},
+        "max": {"type": "number"},
+        "step": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "currencyRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": {"$ref": "#/$defs/decimal"},
+        "max": {"$ref": "#/$defs/decimal"},
+        "step": {"$ref": "#/$defs/decimal"}
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "type", "label"],
+      "properties": {
+        "key": {"$ref": "#/$defs/key"},
+        "type": {
+          "enum": [
+            "text", "email", "phone", "url", "textarea",
+            "select", "radio", "checkbox", "number", "currency",
+            "date", "datetime", "time", "password", "hidden"
+          ]
+        },
+        "label": {"$ref": "#/$defs/text"},
+        "help": {"$ref": "#/$defs/text"},
+        "placeholder": {"$ref": "#/$defs/text"},
+        "required": {"type": "boolean"},
+        "default": {},
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": {"$ref": "#/$defs/option"}
+        },
+        "validation": {}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {"enum": ["select", "radio", "checkbox"]}
+            }
+          },
+          "then": {"required": ["options"]},
+          "else": {"not": {"required": ["options"]}}
+        },
+        {
+          "if": {
+            "properties": {"type": {"const": "checkbox"}}
+          },
+          "then": {
+            "properties": {
+              "default": {
+                "type": "array",
+                "maxItems": 100,
+                "uniqueItems": true,
+                "items": {"type": "string", "maxLength": 255}
+              }
+            }
+          },
+          "else": {
+            "if": {
+              "properties": {"type": {"const": "number"}}
+            },
+            "then": {
+              "properties": {"default": {"type": "number"}}
+            },
+            "else": {
+              "if": {
+                "properties": {"type": {"const": "currency"}}
+              },
+              "then": {
+                "properties": {
+                  "default": {"$ref": "#/$defs/decimal"}
+                }
+              },
+              "else": {
+                "properties": {
+                  "default": {"type": "string", "maxLength": 20000}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {"type": {"const": "password"}}
+          },
+          "then": {"not": {"required": ["default"]}}
+        },
+        {
+          "if": {
+            "properties": {"type": {"const": "hidden"}}
+          },
+          "then": {"required": ["default"]}
+        },
+        {
+          "if": {
+            "properties": {"type": {"const": "number"}}
+          },
+          "then": {
+            "properties": {
+              "validation": {"$ref": "#/$defs/numberRules"}
+            }
+          },
+          "else": {
+            "if": {
+              "properties": {"type": {"const": "currency"}}
+            },
+            "then": {
+              "properties": {
+                "validation": {"$ref": "#/$defs/currencyRules"}
+              }
+            },
+            "else": {
+              "if": {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "text", "email", "phone",
+                      "url", "textarea", "password"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "validation": {"$ref": "#/$defs/stringRules"}
+                }
+              },
+              "else": {"not": {"required": ["validation"]}}
+            }
+          }
+        }
+      ]
+    },
+    "form": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key", "revision", "default_locale", "name", "fields"
+      ],
+      "properties": {
+        "key": {"$ref": "#/$defs/key"},
+        "revision": {"type": "integer", "minimum": 1},
+        "default_locale": {"$ref": "#/$defs/locale"},
+        "name": {"$ref": "#/$defs/text"},
+        "description": {"$ref": "#/$defs/text"},
+        "messages": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {"$ref": "#/$defs/text"},
+            "rejected": {"$ref": "#/$defs/text"},
+            "error": {"$ref": "#/$defs/text"}
+          }
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": {"$ref": "#/$defs/field"}
+        }
+      }
+    },
+    "catalogue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "schema_version", "forms"],
+      "properties": {
+        "kind": {"const": "fm_forms.catalogue"},
+        "schema_version": {"const": 1},
+        "forms": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {"$ref": "#/$defs/form"}
+        }
+      }
+    },
+    "value": {
+      "oneOf": [
+        {"type": "string", "maxLength": 20000},
+        {"type": "number"},
+        {"type": "null"},
+        {
+          "type": "array",
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {"type": "string", "maxLength": 255}
+        }
+      ]
+    },
+    "submission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind", "schema_version", "request_id",
+        "form", "locale", "submitted_at", "values"
+      ],
+      "properties": {
+        "kind": {"const": "fm_forms.submission"},
+        "schema_version": {"const": 1},
+        "request_id": {"$ref": "#/$defs/uuid"},
+        "locale": {"$ref": "#/$defs/locale"},
+        "submitted_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "form": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "key", "revision"],
+          "properties": {
+            "id": {"$ref": "#/$defs/uuid"},
+            "key": {"$ref": "#/$defs/key"},
+            "revision": {"type": "integer", "minimum": 1}
+          }
+        },
+        "values": {
+          "type": "object",
+          "maxProperties": 200,
+          "propertyNames": {"$ref": "#/$defs/key"},
+          "additionalProperties": {"$ref": "#/$defs/value"}
+        }
+      }
+    },
+    "code": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind", "schema_version", "request_id",
+        "status", "code", "confirmation"
+      ],
+      "properties": {
+        "kind": {"const": "fm_forms.result"},
+        "schema_version": {"const": 1},
+        "request_id": {"$ref": "#/$defs/uuid"},
+        "code": {"$ref": "#/$defs/code"},
+        "status": {
+          "enum": ["accepted", "rejected", "error", "unknown"]
+        },
+        "confirmation": {
+          "enum": [
+            "local_storage", "remote_write", "business_acceptance",
+            "business_rejection", "validation", "none"
+          ]
+        },
+        "field_errors": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "code"],
+            "properties": {
+              "key": {"$ref": "#/$defs/key"},
+              "code": {"$ref": "#/$defs/code"}
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"status": {"const": "accepted"}}
+          },
+          "then": {
+            "properties": {
+              "confirmation": {
+                "enum": [
+                  "local_storage", "remote_write", "business_acceptance"
+                ]
+              }
+            },
+            "not": {"required": ["field_errors"]}
+          }
+        },
+        {
+          "if": {
+            "properties": {"status": {"const": "rejected"}}
+          },
+          "then": {
+            "properties": {
+              "confirmation": {
+                "enum": ["business_rejection", "validation"]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {"status": {"enum": ["error", "unknown"]}}
+          },
+          "then": {
+            "properties": {"confirmation": {"const": "none"}},
+            "not": {"required": ["field_errors"]}
+          }
+        }
+      ]
+    }
+  }
+}

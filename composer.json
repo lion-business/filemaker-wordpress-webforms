@@ -1,0 +1,29 @@
+{
+    "require-dev": {
+        "pestphp/pest": "^5.1",
+        "phpstan/phpstan": "^2.1",
+        "php-stubs/wordpress-stubs": "^6.3"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "FileMakerForms\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "test:unit": "pest --testsuite=Unit",
+        "test:contract": "pest --testsuite=Contract",
+        "preflight": "@php tools/preflight.php",
+        "lint": "@php tools/check-php.php",
+        "analyse": "phpstan analyse --no-progress",
+        "check": ["@lint", "@analyse", "@test"]
+    },
+    "require": {
+        "opis/json-schema": "^2.0"
+    }
+}

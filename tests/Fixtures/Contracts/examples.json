@@ -1,0 +1,157 @@
+{
+  "catalogue": {
+    "kind": "fm_forms.catalogue",
+    "schema_version": 1,
+    "forms": [{
+      "key": "contact",
+      "revision": 1,
+      "default_locale": "en_US",
+      "name": {"en_US": "Contact"},
+      "fields": [
+        {
+          "key": "email",
+          "type": "email",
+          "label": {"en_US": "Email"},
+          "required": true
+        },
+        {
+          "key": "message",
+          "type": "textarea",
+          "label": {"en_US": "Message"},
+          "validation": {"max_length": 2000}
+        }
+      ]
+    }]
+  },
+  "multiform_catalogue": {
+    "kind": "fm_forms.catalogue",
+    "schema_version": 1,
+    "forms": [
+      {
+        "key": "enquiry",
+        "revision": 2,
+        "default_locale": "en_US",
+        "name": {
+          "en_US": "Enquiry",
+          "fr_FR": "Demande",
+          "de_DE": "Anfrage",
+          "uk": "Запит",
+          "he_IL": "פנייה"
+        },
+        "messages": {
+          "success": {
+            "en_US": "Your enquiry was received.",
+            "fr_FR": "Votre demande a été reçue."
+          }
+        },
+        "fields": [
+          {
+            "key": "topic",
+            "type": "select",
+            "label": {"en_US": "Topic"},
+            "required": true,
+            "options": [
+              {
+                "value": "general",
+                "label": {"en_US": "General", "fr_FR": "Général"}
+              },
+              {
+                "value": "support",
+                "label": {"en_US": "Support"}
+              }
+            ],
+            "default": "general"
+          },
+          {
+            "key": "interests",
+            "type": "checkbox",
+            "label": {"en_US": "Interests"},
+            "options": [
+              {"value": "news", "label": {"en_US": "News"}}
+            ],
+            "default": []
+          },
+          {
+            "key": "source_tag",
+            "type": "hidden",
+            "label": {"en_US": "Source"},
+            "default": "website"
+          }
+        ]
+      },
+      {
+        "key": "estimate",
+        "revision": 1,
+        "default_locale": "en_US",
+        "name": {"en_US": "Estimate"},
+        "fields": [
+          {
+            "key": "budget",
+            "type": "currency",
+            "label": {"en_US": "Budget"},
+            "default": "1000.00",
+            "validation": {"min": "0.00", "step": "0.01"}
+          },
+          {
+            "key": "quantity",
+            "type": "number",
+            "label": {"en_US": "Quantity"},
+            "default": 1,
+            "validation": {"min": 1, "step": 1}
+          }
+        ]
+      }
+    ]
+  },
+  "submission": {
+    "kind": "fm_forms.submission",
+    "schema_version": 1,
+    "request_id": "b47e1a23-3d8b-48f7-84aa-1ec720ac6110",
+    "form": {
+      "id": "d80816f3-b94f-4475-b6e0-50a2c82ff814",
+      "key": "contact",
+      "revision": 1
+    },
+    "locale": "en_US",
+    "submitted_at": "2026-11-15T07:00:00Z",
+    "values": {
+      "email": "visitor@example.com",
+      "message": "Please contact me."
+    }
+  },
+  "accepted": {
+    "kind": "fm_forms.result",
+    "schema_version": 1,
+    "request_id": "b47e1a23-3d8b-48f7-84aa-1ec720ac6110",
+    "status": "accepted",
+    "code": "STORED",
+    "confirmation": "local_storage"
+  },
+  "rejected": {
+    "kind": "fm_forms.result",
+    "schema_version": 1,
+    "request_id": "b47e1a23-3d8b-48f7-84aa-1ec720ac6110",
+    "status": "rejected",
+    "code": "VALIDATION_FAILED",
+    "confirmation": "validation",
+    "field_errors": [
+      {"key": "email", "code": "INVALID_EMAIL"}
+    ]
+  },
+  "error": {
+    "kind": "fm_forms.result",
+    "schema_version": 1,
+    "request_id": "b47e1a23-3d8b-48f7-84aa-1ec720ac6110",
+    "status": "error",
+    "code": "CONNECTION_UNAVAILABLE",
+    "confirmation": "none"
+  },
+  "unknown": {
+    "kind": "fm_forms.result",
+    "schema_version": 1,
+    "request_id": "b47e1a23-3d8b-48f7-84aa-1ec720ac6110",
+    "status": "unknown",
+    "code": "DELIVERY_UNCONFIRMED",
+    "confirmation": "none"
+  }
+}

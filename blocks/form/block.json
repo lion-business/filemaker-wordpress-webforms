@@ -1,0 +1,61 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "filemaker/form",
+    "version": "1.0.1",
+    "title": "FileMaker Form",
+    "category": "widgets",
+    "icon": "feedback",
+    "description": "Create a form using synchronized FileMaker inputs.",
+    "textdomain": "filemaker-forms",
+    "attributes": {
+        "formId": {
+            "type": "number",
+            "default": 0
+        },
+        "canonicalFormId": {
+            "type": "string",
+            "default": ""
+        },
+        "honeypotEnabled": {
+            "type": "boolean",
+            "default": true
+        },
+        "honeypotLabel": {
+            "type": "string",
+            "default": ""
+        },
+        "resultDisplay": {
+            "type": "string",
+            "default": "inline"
+        },
+        "successMessage": {
+            "type": "string",
+            "default": ""
+        },
+        "rejectedMessage": {
+            "type": "string",
+            "default": ""
+        },
+        "errorMessage": {
+            "type": "string",
+            "default": ""
+        }
+    },
+    "providesContext": {
+        "filemaker/formId": "formId",
+        "filemaker/canonicalFormId": "canonicalFormId"
+    },
+    "supports": {
+        "html": false,
+        "className": true,
+        "spacing": {
+            "margin": true,
+            "padding": true
+        }
+    },
+    "editorScript": "filemaker-forms-editor",
+    "viewScript": "filemaker-forms-public",
+    "style": "filemaker-forms-frontend",
+    "render": "file:./render.php"
+}

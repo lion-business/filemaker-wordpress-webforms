@@ -1,0 +1,598 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: FileMaker Forms 0.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wordpress-fm-"
+"webform\n"
+"POT-Creation-Date: 2026-09-15T10:26:31+00:00\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. Plugin Name of the plugin
+#: filemaker-forms.php src/Admin/Admin.php:29 src/Admin/SettingsPage.php:58
+msgid "FileMaker Forms"
+msgstr "Форми FileMaker"
+
+#. Description of the plugin
+#: filemaker-forms.php
+msgid ""
+"Synchronize FileMaker form definitions with WordPress and submit form data "
+"back to FileMaker."
+msgstr ""
+
+#: src/Admin/Admin.php:77
+msgid "You do not have permission to perform this action."
+msgstr "У вас немає дозволу виконувати цю дію."
+
+#: src/Admin/SettingsPage.php:46
+msgid "You do not have permission to access this page."
+msgstr "У вас немає дозволу переглядати цю сторінку."
+
+#: src/Admin/SettingsPage.php:59
+msgid ""
+"Connect WordPress to FileMaker, synchronize form definitions and configure "
+"secure form submissions."
+msgstr ""
+"Підключіть WordPress до FileMaker, синхронізуйте структуру форм і налаштуйте "
+"їх безпечне надсилання."
+
+#: src/Admin/SettingsPage.php:63
+msgid "form cached"
+msgid_plural "forms cached"
+msgstr[0] "форма в кеші"
+msgstr[1] "форми в кеші"
+msgstr[2] "форм у кеші"
+
+#: src/Admin/SettingsPage.php:77
+#, fuzzy
+msgid "1. FileMaker connection"
+msgstr "Підключення до FileMaker"
+
+#: src/Admin/SettingsPage.php:78
+msgid "Credentials used to authenticate against the FileMaker Data API."
+msgstr "Облікові дані для автентифікації через FileMaker Data API."
+
+#: src/Admin/SettingsPage.php:83
+msgid "Server URL"
+msgstr "URL сервера"
+
+#: src/Admin/SettingsPage.php:83
+msgid "HTTPS base URL only. Do not include /fmi/data."
+msgstr "Тільки базова HTTPS-адреса. Не додавайте /fmi/data."
+
+#: src/Admin/SettingsPage.php:84
+msgid "Database"
+msgstr "База даних"
+
+#: src/Admin/SettingsPage.php:84
+msgid "Exact FileMaker database filename without .fmp12."
+msgstr "Точна назва файлу бази FileMaker без розширення .fmp12."
+
+#: src/Admin/SettingsPage.php:85
+msgid "Username"
+msgstr "Ім’я користувача"
+
+#: src/Admin/SettingsPage.php:85
+msgid "Use a dedicated FileMaker Data API account."
+msgstr "Використовуйте окремий обліковий запис для FileMaker Data API."
+
+#: src/Admin/SettingsPage.php:87
+msgid "Password"
+msgstr "Пароль"
+
+#: src/Admin/SettingsPage.php:90
+msgid "Show password"
+msgstr "Показати пароль"
+
+#: src/Admin/SettingsPage.php:90
+msgid "Hide password"
+msgstr "Приховати пароль"
+
+#: src/Admin/SettingsPage.php:94
+msgid ""
+"A password is already saved. Leave this field empty to keep it unchanged."
+msgstr "Пароль уже збережено. Залиште поле порожнім, щоб не змінювати його."
+
+#: src/Admin/SettingsPage.php:96
+msgid "Enter the password for the dedicated FileMaker API account."
+msgstr "Введіть пароль окремого облікового запису FileMaker API."
+
+#: src/Admin/SettingsPage.php:106
+#, fuzzy
+msgid "2. Form synchronization"
+msgstr "Синхронізація форм"
+
+#: src/Admin/SettingsPage.php:107
+msgid "FileMaker script used to send the JSON form tree to WordPress."
+msgstr "Скрипт FileMaker, який надсилає JSON-структуру форм до WordPress."
+
+#: src/Admin/SettingsPage.php:110
+msgid "Sync layout"
+msgstr "Макет синхронізації"
+
+#: src/Admin/SettingsPage.php:110
+msgid ""
+"FileMaker layout providing the context in which the synchronization script "
+"runs."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:111
+msgid "Sync script"
+msgstr "Скрипт синхронізації"
+
+#: src/Admin/SettingsPage.php:111
+msgid "The script must return the form JSON as its script result."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:113
+msgid "Cached forms:"
+msgstr "Форм у кеші:"
+
+#: src/Admin/SettingsPage.php:114
+msgid "Last sync:"
+msgstr "Остання синхронізація:"
+
+#: src/Admin/SettingsPage.php:114
+msgid "Never"
+msgstr "Ніколи"
+
+#: src/Admin/SettingsPage.php:121
+#, fuzzy
+msgid "3. Form submission"
+msgstr "Надсилання форм"
+
+#: src/Admin/SettingsPage.php:122
+msgid "Destination used when a visitor submits a synchronized form."
+msgstr "Місце призначення даних після надсилання синхронізованої форми."
+
+#: src/Admin/SettingsPage.php:126
+msgid "Submission layout"
+msgstr "Макет отримання"
+
+#: src/Admin/SettingsPage.php:126
+msgid "FileMaker layout on which the submission record is created."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:127
+msgid "Submission script"
+msgstr "Скрипт отримання"
+
+#: src/Admin/SettingsPage.php:127
+msgid "Executed by FileMaker after creating the submission record."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:128
+msgid "JSON payload field"
+msgstr "Поле даних JSON"
+
+#: src/Admin/SettingsPage.php:128
+msgid ""
+"A text field available on the submission layout. The complete submitted JSON "
+"is stored here."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:133
+msgid "Save settings"
+msgstr "Зберегти налаштування"
+
+#: src/Admin/SettingsPage.php:134
+msgid "Connection settings must be saved before testing or synchronizing."
+msgstr ""
+"Перед тестуванням або синхронізацією потрібно зберегти параметри підключення."
+
+#: src/Admin/SettingsPage.php:142
+msgid "Test connection"
+msgstr "Перевірити підключення"
+
+#: src/Admin/SettingsPage.php:147
+msgid "Sync forms now"
+msgstr "Синхронізувати зараз"
+
+#: src/Admin/SettingsPage.php:228
+msgid ""
+"The FileMaker Server URL must be a HTTPS base URL such as https://"
+"fm.example.com. Do not include credentials, query parameters, fragments or /"
+"fmi/data."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:245
+msgid "The FileMaker password is unexpectedly long."
+msgstr ""
+
+#: src/FileMaker/Client.php:40
+msgid "FileMaker sync layout is not configured."
+msgstr ""
+
+#: src/FileMaker/Client.php:44
+msgid "FileMaker sync script is not configured."
+msgstr ""
+
+#: src/FileMaker/Client.php:52
+msgid "FileMaker sync script returned no result."
+msgstr ""
+
+#: src/FileMaker/Client.php:58 src/FileMaker/Client.php:62
+msgid "FileMaker sync script returned invalid JSON."
+msgstr ""
+
+#: src/FileMaker/Client.php:118
+#, fuzzy
+msgid "Unable to connect to FileMaker Server."
+msgstr "Не вдалося завантажити форми FileMaker."
+
+#: src/FileMaker/Client.php:121
+#, fuzzy
+msgid "FileMaker authentication failed."
+msgstr "Підключення до FileMaker"
+
+#: src/FileMaker/Client.php:125
+msgid "FileMaker authentication returned no session token."
+msgstr ""
+
+#: src/FileMaker/Client.php:153
+#, fuzzy
+msgid "Unable to encode the FileMaker API request."
+msgstr "Не вдалося завантажити форми FileMaker."
+
+#: src/FileMaker/Client.php:162 src/FileMaker/Client.php:172
+msgid "FileMaker API request failed."
+msgstr ""
+
+#: src/FileMaker/Client.php:193 src/FileMaker/Client.php:197
+msgid "FileMaker API returned invalid JSON."
+msgstr ""
+
+#: src/FileMaker/Client.php:202
+msgid "FileMaker API response did not contain a status code."
+msgstr ""
+
+#: src/FileMaker/Client.php:223
+msgid "The FileMaker script returned an error."
+msgstr ""
+
+#: src/FileMaker/Client.php:233
+msgid "Invalid FileMaker Server URL."
+msgstr ""
+
+#: src/FileMaker/Client.php:244
+#, fuzzy
+msgid "FileMaker connections must use HTTPS."
+msgstr "Підключення до FileMaker"
+
+#: src/FileMaker/Client.php:248
+msgid "The FileMaker API request does not match the configured server."
+msgstr ""
+
+#: src/FileMaker/Client.php:260
+msgid "FileMaker server URL is not configured."
+msgstr ""
+
+#: src/FileMaker/Client.php:264
+#, fuzzy
+msgid "FileMaker database is not configured."
+msgstr "Точна назва файлу бази FileMaker без розширення .fmp12."
+
+#: src/FileMaker/Client.php:268
+msgid "FileMaker username is not configured."
+msgstr ""
+
+#: src/FileMaker/Client.php:272
+msgid "FileMaker password is not configured."
+msgstr ""
+
+#: src/FileMaker/Client.php:281
+#, fuzzy
+msgid "Invalid FileMaker API path."
+msgstr "Поле FileMaker"
+
+#: src/Forms/FormRestController.php:61 blocks/form/build/index.js:1
+#: blocks/form/edit.js:50
+msgid "Unable to load FileMaker forms."
+msgstr "Не вдалося завантажити форми FileMaker."
+
+#: src/Forms/FormRestController.php:70
+#, fuzzy
+msgid "Invalid FileMaker form."
+msgstr "Не вдалося завантажити форми FileMaker."
+
+#: src/Forms/FormRestController.php:77
+#, fuzzy
+msgid "FileMaker form not found."
+msgstr "Підключення до FileMaker"
+
+#: src/Forms/FormRestController.php:86
+#, fuzzy
+msgid "Unable to load the FileMaker form."
+msgstr "Не вдалося завантажити форми FileMaker."
+
+#: src/Sync/FormSynchronizer.php:107
+#, fuzzy
+msgid "FileMaker synchronization failed."
+msgstr "Синхронізація форм"
+
+#: src/Sync/FormSynchronizer.php:114
+#, fuzzy
+msgid "The FileMaker forms value is invalid."
+msgstr "Немає доступних синхронізованих форм FileMaker."
+
+#: src/Sync/FormSynchronizer.php:128
+msgid "FileMaker returned an unsupported form JSON structure."
+msgstr ""
+
+#: src/Sync/FormSynchronizer.php:135
+#, fuzzy
+msgid "A synchronized form has an invalid FileMaker ID."
+msgstr "Немає доступних синхронізованих форм FileMaker."
+
+#: src/Sync/FormSynchronizer.php:140
+msgid "A synchronized form has no form key."
+msgstr ""
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:44
+#, fuzzy
+msgid "Invalid FileMaker forms response."
+msgstr "Не вдалося завантажити форми FileMaker."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:97
+msgid "Select a form..."
+msgstr "Виберіть форму..."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:110
+msgid "Form"
+msgstr ""
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:111
+#, fuzzy
+msgid "FileMaker form"
+msgstr "Форма FileMaker"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:112
+msgid "Refresh forms"
+msgstr ""
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:69
+#: blocks/input/build/index.js:1 blocks/input/edit.js:83
+#, fuzzy
+msgid "Invalid FileMaker form response."
+msgstr "Не вдалося завантажити форми FileMaker."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:87
+#, fuzzy
+msgid "Unable to insert FileMaker inputs."
+msgstr "Не вдалося вставити поля FileMaker."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:114
+#, fuzzy
+msgid "Adding inputs..."
+msgstr "Додавання полів..."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:114
+#, fuzzy
+msgid "Insert all inputs"
+msgstr "Вставити всі поля"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:117
+msgid "Form key:"
+msgstr ""
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:118
+#, fuzzy
+msgid "FileMaker ID:"
+msgstr "Поле FileMaker"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:119
+msgid "Version:"
+msgstr ""
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:123
+#, fuzzy
+msgid "Submission result"
+msgstr "Результат надсилання"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:124
+msgid "Display result"
+msgstr "Відображення результату"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:125
+msgid "Inline"
+msgstr "На сторінці"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:128
+msgid "Overlay"
+msgstr "Спливаюче вікно"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:131
+msgid "None"
+msgstr "Не показувати"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:138
+msgid "Success message"
+msgstr "Повідомлення про успішне надсилання"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:138
+msgid "Leave empty to use the default French message."
+msgstr "Залиште порожнім, щоб використовувати стандартне французьке повідомлення."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:139
+msgid "Rejected message"
+msgstr "Повідомлення про відхилення"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:139
+msgid "Shown when FileMaker validates the submission but rejects it."
+msgstr "Відображається, коли FileMaker обробляє надсилання, але відхиляє його."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:140
+msgid "Technical error message"
+msgstr "Повідомлення про технічну помилку"
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:140
+msgid "Shown when the submission cannot be processed because of a technical error."
+msgstr "Відображається, коли надсилання неможливо обробити через технічну помилку."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:152
+#, fuzzy
+msgid ""
+"No synchronized FileMaker forms are available. Synchronize the forms from "
+"Settings → FileMaker Forms."
+msgstr "Немає доступних синхронізованих форм FileMaker."
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:155
+msgid ""
+"The previously selected FileMaker form is no longer available. Select "
+"another synchronized form."
+msgstr ""
+
+#: blocks/form/build/index.js:1 blocks/form/edit.js:158
+msgid ""
+"Select a FileMaker form, then add FileMaker Input blocks inside this form."
+msgstr ""
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:31
+#, fuzzy
+msgid "Select..."
+msgstr "Виберіть форму..."
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:101
+#, fuzzy
+msgid "Unable to load FileMaker inputs."
+msgstr "Не вдалося завантажити форми FileMaker."
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:116
+#, fuzzy
+msgid "Select an input..."
+msgstr "Виберіть поле..."
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:129
+msgid "Input"
+msgstr "Поле"
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:131
+#: blocks/input/edit.js:154
+#, fuzzy
+msgid "FileMaker input"
+msgstr "Поле FileMaker"
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:133
+#, fuzzy
+msgid "Show label"
+msgstr "Показувати назву поля"
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:133
+msgid "When disabled, the label remains available to screen readers."
+msgstr "Якщо вимкнено, назва поля залишається доступною для програм читання з екрана."
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:137
+msgid "Type:"
+msgstr ""
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:138
+msgid "Required:"
+msgstr ""
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:138
+msgid "Yes"
+msgstr ""
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:138
+msgid "No"
+msgstr ""
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:139
+#, fuzzy
+msgid "FileMaker key:"
+msgstr "Форма FileMaker"
+
+#: blocks/input/build/index.js:1 blocks/input/edit.js:145
+msgid "This input must be placed inside a FileMaker Form with a selected form."
+msgstr ""
+
+#: blocks/submit/build/index.js:1 blocks/submit/edit.js:20
+msgid "Submit button settings"
+msgstr "Налаштування кнопки надсилання"
+
+#: blocks/submit/build/index.js:1 blocks/submit/edit.js:21
+msgid "Button label"
+msgstr "Текст кнопки"
+
+#: blocks/submit/build/index.js:1 blocks/submit/edit.js:22
+msgid "Alignment"
+msgstr ""
+
+#: blocks/submit/build/index.js:1 blocks/submit/edit.js:25
+msgid "Left"
+msgstr ""
+
+#: blocks/submit/build/index.js:1 blocks/submit/edit.js:29
+msgid "Center"
+msgstr ""
+
+#: blocks/submit/build/index.js:1 blocks/submit/edit.js:33
+msgid "Right"
+msgstr ""
+
+#: blocks/submit/build/index.js:1 blocks/submit/edit.js:39
+msgid "Full width"
+msgstr ""
+
+#: blocks/submit/build/index.js:1 blocks/submit/edit.js:43
+msgid "This button must be placed inside a FileMaker Form."
+msgstr ""
+
+#: blocks/form/block.json
+#, fuzzy
+msgctxt "block title"
+msgid "FileMaker Form"
+msgstr "Форма FileMaker"
+
+#: blocks/form/block.json
+msgctxt "block description"
+msgid "Create a form using synchronized FileMaker inputs."
+msgstr ""
+
+#: blocks/input/block.json
+#, fuzzy
+msgctxt "block title"
+msgid "FileMaker Input"
+msgstr "Поле FileMaker"
+
+#: blocks/input/block.json
+#, fuzzy
+msgctxt "block description"
+msgid "Display one synchronized FileMaker form input."
+msgstr "Немає доступних синхронізованих форм FileMaker."
+
+#: blocks/submit/block.json
+#, fuzzy
+msgctxt "block title"
+msgid "FileMaker Submit"
+msgstr "Поле FileMaker"
+
+#: blocks/submit/block.json
+#, fuzzy
+msgctxt "block description"
+msgid "Submit the current FileMaker form."
+msgstr "Не вдалося завантажити форми FileMaker."
+
+#~ msgid ""
+#~ "Connection successful. Database \"%s\" is reachable and authentication "
+#~ "succeeded."
+#~ msgstr ""
+#~ "Підключення успішне. База даних «%s» доступна, автентифікацію виконано."
+
+#~ msgid "%d form synchronized."
+#~ msgid_plural "%d forms synchronized."
+#~ msgstr[0] "Синхронізовано %d форму."
+#~ msgstr[1] "Синхронізовано %d форми."
+#~ msgstr[2] "Синхронізовано %d форм."
+
+#~ msgid "Selected form:"
+#~ msgstr "Вибрана форма:"
+
+#~ msgid "Select a form first."
+#~ msgstr "Спочатку виберіть форму."
+
+#~ msgid "Input settings"
+#~ msgstr "Налаштування поля"

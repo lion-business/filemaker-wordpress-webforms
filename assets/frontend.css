@@ -1,0 +1,152 @@
+/* ---------------------------------------------------------
+   General
+   --------------------------------------------------------- */
+
+.filemaker-form,
+.filemaker-input-block,
+.filemaker-field,
+.filemaker-submit {
+  box-sizing: border-box;
+}
+
+.filemaker-form *,
+.filemaker-form *::before,
+.filemaker-form *::after {
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------
+   Fields
+   --------------------------------------------------------- */
+
+.filemaker-field__control {
+  width: 100%;
+  max-width: 100%;
+}
+
+textarea.filemaker-field__control {
+  resize: vertical;
+}
+
+.filemaker-field__choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.filemaker-field__choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+}
+
+.filemaker-field__choice-control {
+  flex: 0 0 auto;
+}
+
+/* ---------------------------------------------------------
+   Submit block
+   --------------------------------------------------------- */
+
+.filemaker-submit {
+  display: flex;
+}
+
+.filemaker-submit--left {
+  justify-content: flex-start;
+}
+
+.filemaker-submit--center {
+  justify-content: center;
+}
+
+.filemaker-submit--right {
+  justify-content: flex-end;
+}
+
+.filemaker-submit--full .filemaker-submit__button {
+  width: 100%;
+}
+
+/* ---------------------------------------------------------
+   Honeypot
+   --------------------------------------------------------- */
+
+.filemaker-form__honeypot {
+    position: absolute !important;
+    left: -10000px !important;
+    top: auto !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+}
+
+/* ---------------------------------------------------------
+   Inline result
+   --------------------------------------------------------- */
+
+.filemaker-form__result {
+  display: block;
+}
+
+/* ---------------------------------------------------------
+   Overlay result
+   --------------------------------------------------------- */
+
+.filemaker-result-overlay {
+  --filemaker-overlay-backdrop: rgb(0 0 0 / 55%);
+
+  --filemaker-overlay-surface: Canvas;
+
+  --filemaker-overlay-text: CanvasText;
+
+  --filemaker-overlay-width: 32rem;
+
+  --filemaker-overlay-padding: 2rem;
+
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+
+  display: grid;
+  place-items: center;
+
+  padding: 1rem;
+
+  background: var(--filemaker-overlay-backdrop);
+}
+
+.filemaker-result-overlay[hidden] {
+  display: none;
+}
+
+.filemaker-result-overlay__dialog {
+  width: min(100%, var(--filemaker-overlay-width));
+
+  max-height: calc(100vh - 2rem);
+
+  overflow: auto;
+
+  padding: var(--filemaker-overlay-padding);
+
+  background: var(--filemaker-overlay-surface);
+
+  color: var(--filemaker-overlay-text);
+}
+
+.filemaker-form__controls,
+.filemaker-form fieldset.filemaker-field {
+    border: 0;
+    padding: 0;
+    min-inline-size: 0;
+    margin-inline: 0;
+}
+
+.filemaker-honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

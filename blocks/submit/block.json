@@ -1,0 +1,41 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "filemaker/submit",
+    "version": "1.0.0",
+    "title": "FileMaker Submit",
+    "category": "widgets",
+    "icon": "yes-alt",
+    "description": "Submit the current FileMaker form.",
+    "textdomain": "filemaker-forms",
+    "ancestor": [
+        "filemaker/form"
+    ],
+    "usesContext": [
+        "filemaker/formId",
+        "filemaker/canonicalFormId"
+    ],
+    "attributes": {
+        "label": {
+            "type": "string",
+            "default": "Envoyer"
+        },
+        "alignment": {
+            "type": "string",
+            "default": "left"
+        },
+        "fullWidth": {
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "supports": {
+        "html": false,
+        "spacing": {
+            "margin": true,
+            "padding": true
+        }
+    },
+    "editorScript": "filemaker-forms-editor",
+    "render": "file:./render.php"
+}
